@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benshama Multi-services</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Benshama Multi-services</h1>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#appointment">Book Appointment</a>
+        <a href="login.html">login</a>
+        <a href="admin.html">Book Appointment</a>
+      </nav>
+    </header>
+
+    <section id="services">
+      <h2>Our Services</h2>
+      <ul>
+        <li>Notary Public</li>
+        <li>Asylum</li>
+        <li>Immigration Services</li>
+        <li>Taxes</li>
+      </ul>
+    </section>
+
+    <section id="appointment">
+      <h2>Book an Appointment</h2>
+      <form id="appointmentForm">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <select name="service" required>
+          <option value="">Select Service</option>
+          <option value="Notary Public">Notary Public</option>
+          <option value="Asylum">Asylum</option>
+          <option value="Immigration Services">Immigration Services</option>
+          <option value="Taxes">Taxes</option>
+        </select>
+        <input type="date" name="date" required />
+        <input type="time" name="time" required />
+        <button type="submit">Book</button>
+      </form>
+      <p id="responseMessage"></p>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

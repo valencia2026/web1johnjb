@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - Benshama Multi-services</title>
+</head>
+<body>
+<h1>Admin Panel</h1>
+<table border="1" id="appointmentsTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Service</th>
+      <th>Date</th>
+      <th>Time</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+async function loadAppointments(){
+  const res = await fetch('/appointments');
+  const appointments = await res.json();
+  const tbody = document.querySelector('#appointmentsTable tbody');
+  tbody.innerHTML = '';
+  appointments.forEach(a => {
+    const row = `<tr>
+      <td>${a.name}</td>
+      <td>${a.email}</td>
+      <td>${a.service}</td>
+      <td>${a.date}</td>
+      <td>${a.time}</td>
+    </tr>`;
+    tbody.innerHTML += row;
+  });
+}
+
+loadAppointments();
+</script>
+</body>
+</html>
